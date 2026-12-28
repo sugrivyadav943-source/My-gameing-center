@@ -748,6 +748,23 @@
     });
 })();
 </script>
+<!-- NY Play Store: Visitor Counter + GoatCounter (Paste right before </body>) -->
+<div id="ny-visitor-bar" style="max-width:500px;margin:20px auto 0;padding:10px 14px;background:#1e293b;border:1px solid #334155;border-radius:12px;color:#cbd5e1;font-size:13px;text-align:center;">
+    👀 इस डिवाइस पर खुले: <b id="ny-local-visits" style="color:#4ade80;">0</b> बार
+</div>
 
+<script>
+(function() {
+    var el = document.getElementById("ny-local-visits");
+    if (!el) return;
+    var count = Number(localStorage.getItem("ny_store_visits") || "0") + 1;
+    localStorage.setItem("ny_store_visits", String(count));
+    el.textContent = String(count);
+})();
+</script>
+
+<!-- असली ऑनलाइन व्यूज़ देखने के लिए: नीचे YOURCODE की जगह अपना GoatCounter नाम लिखो -->
+<script data-goatcounter="https://nyadav.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    
 </body>
 </html>
