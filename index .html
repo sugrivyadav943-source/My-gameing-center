@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NY Play Game Store</title>
+    <style>
+        /* पूरे पेज की स्टाइलिंग */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+        body {
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            padding-bottom: 30px;
+        }
+        /* ऊपर का हेडर */
+        header {
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            padding: 18px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        header h1 {
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+        header p {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 3px;
+        }
+        /* स्टोर के गेम कार्ड्स */
+        .store-container {
+            padding: 15px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            max-width: 500px;
+            margin: auto;
+        }
+        .game-card {
+            background-color: #1e293b;
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border: 1px solid #334155;
+        }
+        .game-info {
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .game-icon {
+            font-size: 36px;
+            background: #0f172a;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+        .game-details h3 {
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+        .game-details span {
+            font-size: 12px;
+            color: #4ade80;
+            font-weight: bold;
+        }
+        .play-btn {
+            background-color: #22c55e;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* गेम खेलने वाली स्क्रीन */
+        .game-screen {
+            display: none;
+            padding: 15px;
+            max-width: 450px;
+            margin: auto;
+        }
+        .back-btn {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            float: left;
+        }
+        .clear { clear: both; }
+
+        /* गेम 1: स्नेक गेम */
+        canvas {
+            background-color: #020617;
+            border: 2px solid #6366f1;
+            border-radius: 8px;
+            display: block;
+            margin: 10px auto;
+        }
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(3, 60px);
+            gap: 8px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .ctrl-btn {
+            background: #334155;
+            color: white;
+            border: none;
+            height: 55px;
+            border-radius: 10px;
+            font-size: 20px;
+        }
+
+        /* गेम 2: टिक-टैक-टो */
+        .ttt-board {
+            display: grid;
+            grid-template-columns: repeat(3, 85px);
+            gap: 8px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+        .ttt-cell {
+            width: 85px;
+            height: 85px;
+            background: #1e293b;
+            border: 2px solid #475569;
+            border-radius: 10px;
+            font-size: 38px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #38bdf8;
+        }
+
+        /* गेम 3: नंबर गेसिंग */
+        input[type="number"] {
+            padding: 10px;
+            width: 140px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            text-align: center;
+            margin: 15px 0;
+        }
+        .action-btn {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎮 NY Play Game Store</h1>
+        <p>100% Free Mini Games • By Nitin</p>
+    </header>
+
+    <!-- मुख्य स्टोर पेज -->
+    <div id="home-page" class="store-container">
+        <!-- गेम 1 कार्ड -->
+        <div class="game-card">
+            <div class="game-info">
+                <div class="game-icon">🐍</div>
+                <div class="game-details">
+                    <h3>Super Snake</h3>
+                    <span>FREE • Arcade</span>
+                </div>
+            </div>
+            <button class="play-btn" onclick="openGame('snake-game')">PLAY</button>
+        </div>
+
+        <!-- गेम 2 कार्ड -->
+        <div class="game-card">
+            <div class="game-info">
+                <div class="game-icon">❌</div>
+                <div class="game-details">
+                    <h3>Tic-Tac-Toe</h3>
+                    <span>FREE • 2 Player</span>
+                </div>
+            </div>
+            <button class="play-btn" onclick="openGame('ttt-game')">PLAY</button>
+        </div>
+
+        <!-- गेम 3 कार्ड -->
+        <div class="game-card">
+            <div class="game-info">
+                <div class="game-icon">🔢</div>
+                <div class="game-details">
+                    <h3>Number Guess</h3>
+                    <span>FREE • Brain</span>
+                </div>
+            </div>
+            <button class="play-btn" onclick="openGame('guess-game')">PLAY</button>
+        </div>
+    </div>
+
+    <!-- गेम 1: स्नेक गेम -->
+    <div id="snake-game" class="game-screen">
+        <button class="back-btn" onclick="goHome()">← Store</button>
+        <div class="clear"></div>
+        <h2>Super Snake</h2>
+        <p>Score: <span id="snake-score">0</span></p>
+        <canvas id="snakeCanvas" width="280" height="280"></canvas>
+        <button class="action-btn" onclick="startSnake()">Restart</button>
+        <div class="controls">
+            <div></div>
+            <button class="ctrl-btn" onclick="changeDir('UP')">⬆️</button>
+            <div></div>
+            <button class="ctrl-btn" onclick="changeDir('LEFT')">⬅️</button>
+            <button class="ctrl-btn" onclick="changeDir('DOWN')">⬇️</button>
+            <button class="ctrl-btn" onclick="changeDir('RIGHT')">➡️</button>
+        </div>
+    </div>
+
+    <!-- गेम 2: टिक-टैक-टो -->
+    <div id="ttt-game" class="game-screen">
+        <button class="back-btn" onclick="goHome()">← Store</button>
+        <div class="clear"></div>
+        <h2>Tic-Tac-Toe</h2>
+        <p id="ttt-status">Turn: X</p>
+        <div class="ttt-board" id="ttt-board"></div>
+        <button class="action-btn" onclick="resetTTT()">Restart Game</button>
+    </div>
+
+    <!-- गेम 3: नंबर गेसिंग -->
+    <div id="guess-game" class="game-screen">
+        <button class="back-btn" onclick="goHome()">← Store</button>
+        <div class="clear"></div>
+        <h2>Number Guess</h2>
+        <p style="margin-top:10px;">1 से 100 के बीच का नंबर ढूंढो!</p>
+        <input type="number" id="guess-input" placeholder="1 - 100">
+        <br>
+        <button class="action-btn" onclick="checkGuess()">Check</button>
+        <p id="guess-msg" style="margin-top:15px; font-size:16px; color:#facc15;"></p>
+        <button class="action-btn" style="background:#334155;" onclick="resetGuess()">New Number</button>
+    </div>
+
+    <script>
+        // स्क्रीन बदलने का सिस्टम
+        function openGame(gameId) {
+            document.getElementById('home-page').style.display = 'none';
+            document.querySelectorAll('.game-screen').forEach(s => s.style.display = 'none');
+            document.getElementById(gameId).style.display = 'block';
+            if(gameId === 'snake-game') startSnake();
+            if(gameId === 'ttt-game') resetTTT();
+            if(gameId === 'guess-game') resetGuess();
+        }
+
+        function goHome() {
+            clearInterval(snakeInterval);
+            document.querySelectorAll('.game-screen').forEach(s => s.style.display = 'none');
+            document.getElementById('home-page').style.display = 'grid';
+        }
+
+        /* ====== 1. स्नेक गेम लॉजिक ====== */
+        const canvas = document.getElementById("snakeCanvas");
+        const ctx = canvas.getContext("2d");
+        const box = 14;
+        let snake, food, d, score, snakeInterval;
+
+        function startSnake() {
+            clearInterval(snakeInterval);
+            snake = [{x: 10 * box, y: 10 * box}];
+            food = {
+                x: Math.floor(Math.random() * 19 + 1) * box,
+                y: Math.floor(Math.random() * 19 + 1) * box
+            };
+            d = "RIGHT";
+            score = 0;
+            document.getElementById("snake-score").innerText = score;
+            snakeInterval = setInterval(drawSnake, 130);
+        }
+
+        function changeDir(dir) {
+            if(dir == "LEFT" && d != "RIGHT") d = "LEFT";
+            else if(dir == "UP" && d != "DOWN") d = "UP";
+            else if(dir == "RIGHT" && d != "LEFT") d = "RIGHT";
+            else if(dir == "DOWN" && d != "UP") d = "DOWN";
+        }
+
+        function drawSnake() {
+            ctx.fillStyle = "#020617";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for(let i = 0; i < snake.length; i++) {
+                ctx.fillStyle = (i == 0) ? "#22c55e" : "#4ade80";
+                ctx.fillRect(snake[i].x, snake[i].y, box-1, box-1);
+            }
+
+            ctx.fillStyle = "#ef4444";
+            ctx.fillRect(food.x, food.y, box, box);
+
+            let snakeX = snake[0].x;
+            let snakeY = snake[0].y;
+
+            if(d == "LEFT") snakeX -= box;
+            if(d == "UP") snakeY -= box;
+            if(d == "RIGHT") snakeX += box;
+            if(d == "DOWN") snakeY += box;
+
+            if(snakeX == food.x && snakeY == food.y) {
+                score++;
+                document.getElementById("snake-score").innerText = score;
+                food = {
+                    x: Math.floor(Math.random() * 19) * box,
+                    y: Math.floor(Math.random() * 19) * box
+                };
+            } else {
+                snake.pop();
+            }
+
+            let newHead = {x: snakeX, y: snakeY};
+
+            // दीवार या खुद से टकराने पर गेम ओवर
+            if(snakeX < 0 || snakeY < 0 || snakeX >= canvas.width || snakeY >= canvas.height || snake.some(s => s.x == newHead.x && s.y == newHead.y)) {
+                clearInterval(snakeInterval);
+                ctx.fillStyle = "white";
+                ctx.font = "22px Arial";
+                ctx.fillText("Game Over!", 80, 140);
+                return;
+            }
+            snake.unshift(newHead);
+        }
+
+        /* ====== 2. टिक-टैक-टो लॉजिक ====== */
+        let tttState, tttTurn, tttActive;
+        const winLines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+        function resetTTT() {
+            tttState = ["","","","","","","","",""];
+            tttTurn = "X";
+            tttActive = true;
+            document.getElementById("ttt-status").innerText = "Turn: X";
+            const board = document.getElementById("ttt-board");
+            board.innerHTML = "";
+            for(let i = 0; i < 9; i++) {
+                let cell = document.createElement("div");
+                cell.className = "ttt-cell";
+                cell.onclick = () => clickTTT(i, cell);
+                board.appendChild(cell);
+            }
+        }
+
+        function clickTTT(i, cell) {
+            if(!tttActive || tttState[i] !== "") return;
+            tttState[i] = tttTurn;
+            cell.innerText = tttTurn;
+            cell.style.color = (tttTurn === "X") ? "#38bdf8" : "#f472b6";
+
+            if(winLines.some(line => line.every(idx => tttState[idx] === tttTurn))) {
+                document.getElementById("ttt-status").innerText = tttTurn + " जीत गया! 🎉";
+                tttActive = false;
+                return;
+            }
+            if(!tttState.includes("")) {
+                document.getElementById("ttt-status").innerText = "मैच ड्रॉ हो गया!";
+                tttActive = false;
+                return;
+            }
+            tttTurn = (tttTurn === "X") ? "O" : "X";
+            document.getElementById("ttt-status").innerText = "Turn: " + tttTurn;
+        }
+
+        /* ====== 3. नंबर गेसिंग लॉजिक ====== */
+        let secretNum;
+        function resetGuess() {
+            secretNum = Math.floor(Math.random() * 100) + 1;
+            document.getElementById("guess-input").value = "";
+            document.getElementById("guess-msg").innerText = "";
+        }
+
+        function checkGuess() {
+            let val = parseInt(document.getElementById("guess-input").value);
+            let msg = document.getElementById("guess-msg");
+            if(isNaN(val)) {
+                msg.innerText = "पहले कोई नंबर लिखो!";
+            } else if(val === secretNum) {
+                msg.innerText = "सही जवाब! तुम जीत गए! 🏆";
+            } else if(val < secretNum) {
+                msg.innerText = "थोड़ा बड़ा नंबर सोचो ⬆️";
+            } else {
+                msg.innerText = "थोड़ा छोटा नंबर सोचो ⬇️";
+            }
+        }
+    </script>
+    <div id="ny-extra-screen" class="game-screen" style="display:none;">
+    <button class="back-btn" onclick="nyCloseGame()">← Store</button>
+    <div class="clear"></div>
+    <h2 id="ny-extra-title" style="margin-bottom:6px;">Game</h2>
+    <p id="ny-extra-sub" style="font-size:12px;color:#94a3b8;margin-bottom:12px;"></p>
+    <div id="ny-extra-box" style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px;min-height:220px;"></div>
+</div>
+
+<script>
+(function() {
+    const home = document.getElementById("home-page");
+    if (!home) return;
+
+    const games = [
+        { id: "clicker", name: "Coin Tapper", icon: "🪙", tag: "FREE • Clicker" },
+        { id: "rps", name: "Rock Paper Scissors", icon: "✊", tag: "FREE • Classic" },
+        { id: "math", name: "Speed Math", icon: "➕", tag: "FREE • Brain" },
+        { id: "reaction", name: "Reflex Tap", icon: "⚡", tag: "FREE • Speed" },
+        { id: "dice", name: "Dice Duel", icon: "🎲", tag: "FREE • Luck" },
+        { id: "coinflip", name: "Head or Tail", icon: "🌗", tag: "FREE • Luck" },
+        { id: "memory", name: "Card Match", icon: "🃏", tag: "FREE • Memory" },
+        { id: "whack", name: "Mole Smash", icon: "🔨", tag: "FREE • Arcade" },
+        { id: "simon", name: "Color Echo", icon: "🎨", tag: "FREE • Memory" },
+        { id: "wordle", name: "Word Guess", icon: "🔤", tag: "FREE • Puzzle" },
+        { id: "typing", name: "Fast Type", icon: "⌨️", tag: "FREE • Speed" },
+        { id: "aim", name: "Target Hit", icon: "🎯", tag: "FREE • Aim" },
+        { id: "evenodd", name: "Odd or Even", icon: "⚖️", tag: "FREE • Luck" },
+        { id: "higherlower", name: "Higher Lower", icon: "📈", tag: "FREE • Card" },
+        { id: "bomb", name: "Defuse 1-5", icon: "💣", tag: "FREE • Risk" },
+        { id: "colorpick", name: "Shade Hunt", icon: "🌈", tag: "FREE • Eyes" },
+        { id: "countdown", name: "Stop at 3.0s", icon: "⏱️", tag: "FREE • Timing" },
+        { id: "hangman", name: "Fruit Word", icon: "🍎", tag: "FREE • Word" },
+        { id: "slot", name: "Lucky Spin", icon: "🎰", tag: "FREE • Slots" },
+        { id: "trivia", name: "GK Quick", icon: "🧠", tag: "FREE • Quiz" }
+    ];
+
+    let timer = null;
+    function stopTimer() {
+        if (timer) { clearInterval(timer); clearTimeout(timer); timer = null; }
+    }
+
+    function makeBtn(label, fn, bg) {
+        const b = document.createElement("button");
+        b.className = "action-btn";
+        b.style.background = bg || "#6366f1";
+        b.style.margin = "6px";
+        b.textContent = label;
+        b.onclick = fn;
+        return b;
+    }
+
+    function runGame(id, area) {
+        area.innerHTML = "";
+        const p = (txt, size, color) => {
+            const el = document.createElement("p");
+            el.textContent = txt;
+            if (size) el.style.fontSize = size;
+            if (color) el.style.color = color;
+            el.style.margin = "10px 0";
+            area.appendChild(el);
+            return el;
+        };
+
+        if (id === "clicker") {
+            let c = 0;
+            const v = p("0 Coins", "30px", "#4ade80");
+            area.appendChild(makeBtn("TAP COIN", () => { c++; v.textContent = c + " Coins"; }, "#22c55e"));
+        } else if (id === "rps") {
+            const v = p("चुनो!", "18px");
+            ["Rock", "Paper", "Scissors"].forEach(choice => {
+                area.appendChild(makeBtn(choice, () => {
+                    const bot = ["Rock", "Paper", "Scissors"][Math.floor(Math.random() * 3)];
+                    const win = (choice === "Rock" && bot === "Scissors") || (choice === "Paper" && bot === "Rock") || (choice === "Scissors" && bot === "Paper");
+                    v.textContent = "You: " + choice + " | Bot: " + bot + " → " + (choice === bot ? "Draw" : win ? "You Win!" : "Bot Wins!");
+                }));
+            });
+        } else if (id === "math") {
+            let score = 0;
+            const next = () => {
+                area.innerHTML = "";
+                const a = Math.floor(Math.random() * 20) + 1, b = Math.floor(Math.random() * 20) + 1;
+                p("Score: " + score, "14px", "#94a3b8");
+                p(a + " + " + b + " = ?", "24px");
+                const inp = document.createElement("input");
+                inp.type = "number";
+                area.appendChild(inp);
+                area.appendChild(document.createElement("br"));
+                area.appendChild(makeBtn("Check", () => {
+                    if (parseInt(inp.value, 10) === a + b) score++;
+                    next();
+                }));
+            };
+            next();
+        } else if (id === "reaction") {
+            const v = p("लाल से हरा होते ही दबाओ!", "16px");
+            const pad = makeBtn("WAIT...", () => {
+                if (pad.dataset.ready === "1") {
+                    v.textContent = "Time: " + (Date.now() - Number(pad.dataset.t)) + " ms";
+                    pad.dataset.ready = "0";
+                    pad.textContent = "Again";
+                    pad.style.background = "#6366f1";
+                }
+            }, "#ef4444");
+            pad.style.padding = "20px 26px";
+            area.appendChild(pad);
+            timer = setTimeout(() => {
+                pad.dataset.ready = "1";
+                pad.dataset.t = String(Date.now());
+                pad.textContent = "TAP NOW!";
+                pad.style.background = "#22c55e";
+            }, 1200 + Math.random() * 1800);
+        } else if (id === "dice") {
+            const v = p("🎲 Roll करो", "20px");
+            area.appendChild(makeBtn("Roll Dice", () => {
+                const u = Math.ceil(Math.random() * 6), b = Math.ceil(Math.random() * 6);
+                v.textContent = "You " + u + " vs Bot " + b + " → " + (u > b ? "Win!" : u < b ? "Lose" : "Draw");
+            }));
+        } else if (id === "coinflip") {
+            const v = p("Head या Tail?", "18px");
+            ["Head", "Tail"].forEach(ch => {
+                area.appendChild(makeBtn(ch, () => {
+                    const f = Math.random() < 0.5 ? "Head" : "Tail";
+                    v.textContent = "Coin: " + f + " → " + (ch === f ? "Jeet gaye!" : "Haar gaye!");
+                }));
+            });
+        } else if (id === "memory") {
+            const deck = ["🍎", "🍌", "🍇", "🍎", "🍌", "🍇"].sort(() => Math.random() - 0.5);
+            let open = [];
+            const grid = document.createElement("div");
+            grid.style.cssText = "display:grid;grid-template-columns:repeat(3,72px);gap:8px;justify-content:center;";
+            deck.forEach(sym => {
+                const card = document.createElement("button");
+                card.style.cssText = "height:64px;font-size:26px;border-radius:8px;border:none;background:#334155;color:#fff;";
+                card.textContent = "❓";
+                card.onclick = () => {
+                    if (card.textContent !== "❓" || open.length === 2) return;
+                    card.textContent = sym;
+                    open.push(card);
+                    if (open.length === 2) {
+                        if (open[0].textContent === open[1].textContent) open = [];
+                        else setTimeout(() => { open.forEach(x => x.textContent = "❓"); open = []; }, 500);
+                    }
+                };
+                grid.appendChild(card);
+            });
+            area.appendChild(grid);
+        } else if (id === "whack") {
+            let pts = 0, mole = 0;
+            const v = p("Score: 0", "16px");
+            const grid = document.createElement("div");
+            grid.style.cssText = "display:grid;grid-template-columns:repeat(3,72px);gap:8px;justify-content:center;";
+            const cells = [];
+            for (let i = 0; i < 9; i++) {
+                const c = document.createElement("button");
+                c.style.cssText = "height:64px;font-size:26px;border-radius:8px;border:none;background:#0f172a;";
+                c.onclick = () => { if (i === mole) { pts++; v.textContent = "Score: " + pts; } };
+                cells.push(c);
+                grid.appendChild(c);
+            }
+            area.appendChild(grid);
+            timer = setInterval(() => {
+                cells.forEach(x => x.textContent = "");
+                mole = Math.floor(Math.random() * 9);
+                cells[mole].textContent = "🐹";
+            }, 750);
+        } else if (id === "simon") {
+            const cols = ["red", "blue", "green", "yellow"];
+            const seq = [cols[Math.floor(Math.random() * 4)], cols[Math.floor(Math.random() * 4)]];
+            let idx = 0;
+            p("याद रखो: " + seq.join(" → "), "16px");
+            const v = p("क्लिक करो", "14px", "#facc15");
+            cols.forEach(col => area.appendChild(makeBtn(col, () => {
+                if (col === seq[idx]) { idx++; v.textContent = idx === seq.length ? "Sahi! 🎉" : "Aage badho"; }
+                else { idx = 0; v.textContent = "Galat! Dobara try karo"; }
+            }, col)));
+        } else if (id === "wordle") {
+            p("4-letter word guess करो (Hint: programming)", "14px");
+            const inp = document.createElement("input");
+            inp.maxLength = 4;
+            inp.style.cssText = "padding:8px;width:130px;text-transform:uppercase;border-radius:6px;border:none;text-align:center;";
+            area.appendChild(inp);
+            area.appendChild(document.createElement("br"));
+            const v = p("", "15px", "#4ade80");
+            area.appendChild(makeBtn("Guess", () => {
+                v.textContent = inp.value.trim().toUpperCase() === "CODE" ? "Jeet gaye! 🎉" : "Try again!";
+            }));
+        } else if (id === "typing") {
+            const target = "ny play store";
+            p("लिखो: " + target, "15px");
+            const inp = document.createElement("input");
+            inp.style.cssText = "padding:8px;width:190px;border-radius:6px;border:none;text-align:center;";
+            area.appendChild(inp);
+            area.appendChild(document.createElement("br"));
+            const v = p("", "15px", "#4ade80");
+            area.appendChild(makeBtn("Check", () => {
+                v.textContent = inp.value.trim().toLowerCase() === target ? "Fast & Exact! ⚡" : "Match nahi hua";
+            }));
+        } else if (id === "aim") {
+            let hits = 0;
+            const v = p("Hits: 0", "18px");
+            area.appendChild(makeBtn("🎯 HIT ME", () => { hits++; v.textContent = "Hits: " + hits; }, "#ef4444"));
+        } else if (id === "evenodd") {
+            const v = p("Odd या Even?", "18px");
+            ["Odd", "Even"].forEach(ch => area.appendChild(makeBtn(ch, () => {
+                const n = Math.ceil(Math.random() * 50);
+                const res = n % 2 === 0 ? "Even" : "Odd";
+                v.textContent = "Number " + n + " (" + res + ") → " + (ch === res ? "Win!" : "Lose");
+            })));
+        } else if (id === "higherlower") {
+            let cur = Math.ceil(Math.random() * 13);
+            const v = p("Card: " + cur, "22px");
+            ["Higher", "Lower"].forEach(dir => area.appendChild(makeBtn(dir, () => {
+                const nxt = Math.ceil(Math.random() * 13);
+                const ok = (dir === "Higher" && nxt >= cur) || (dir === "Lower" && nxt <= cur);
+                cur = nxt;
+                v.textContent = "New Card: " + cur + " (" + (ok ? "Win!" : "Reset") + ")";
+            })));
+        } else if (id === "bomb") {
+            const bomb = Math.ceil(Math.random() * 5);
+            const v = p("1 से 5 में से सुरक्षित नंबर चुनो", "15px");
+            for (let i = 1; i <= 5; i++) {
+                area.appendChild(makeBtn(String(i), () => {
+                    v.textContent = i === bomb ? "💥 BOOM! Bomb tha!" : "✅ Safe!";
+                }));
+            }
+        } else if (id === "colorpick") {
+            const v = p("सबसे चमकीला बॉक्स चुनो", "15px");
+            const pick = Math.floor(Math.random() * 3);
+            [0, 1, 2].forEach(i => area.appendChild(makeBtn("Box " + (i + 1), () => {
+                v.textContent = i === pick ? "Sahi aankh! 🌈" : "Galat box";
+            }, i === pick ? "#38bdf8" : "#1e3a5f")));
+        } else if (id === "countdown") {
+            const start = Date.now();
+            p("3.0 सेकंड के करीब STOP दबाओ", "15px");
+            const v = p("", "18px", "#facc15");
+            area.appendChild(makeBtn("STOP", () => {
+                v.textContent = "Tumhara time: " + ((Date.now() - start) / 1000).toFixed(2) + "s";
+            }, "#ef4444"));
+        } else if (id === "hangman") {
+            p("Hint: लाल फल (A _ P L E)", "15px");
+            const inp = document.createElement("input");
+            inp.placeholder = "Word";
+            inp.style.cssText = "padding:8px;width:140px;border-radius:6px;border:none;text-align:center;";
+            area.appendChild(inp);
+            area.appendChild(document.createElement("br"));
+            const v = p("", "15px", "#4ade80");
+            area.appendChild(makeBtn("Submit", () => {
+                v.textContent = inp.value.trim().toLowerCase() === "apple" ? "Sahi! 🍎" : "Try again";
+            }));
+        } else if (id === "slot") {
+            const syms = ["🍒", "🍋", "💎", "7️⃣"];
+            const v = p("🎰 🎰 🎰", "30px");
+            area.appendChild(makeBtn("SPIN", () => {
+                const r = [0, 1, 2].map(() => syms[Math.floor(Math.random() * syms.length)]);
+                v.textContent = r.join(" ") + (r[0] === r[1] && r[1] === r[2] ? " JACKPOT!" : "");
+            }, "#eab308"));
+        } else if (id === "trivia") {
+            p("भारत की राजधानी क्या है?", "16px");
+            const v = p("", "15px", "#4ade80");
+            ["Mumbai", "New Delhi", "Bhopal"].forEach(opt => area.appendChild(makeBtn(opt, () => {
+                v.textContent = opt === "New Delhi" ? "Bilkul sahi! 🎉" : "Galat jawab";
+            })));
+        }
+    }
+
+    function downloadGame(game) {
+        const doc = "<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1.0'><title>" +
+            game.name + "</title><style>body{font-family:sans-serif;background:#0f172a;color:#fff;text-align:center;padding:24px}.box{max-width:420px;margin:auto;background:#1e293b;padding:18px;border-radius:14px}button{background:#6366f1;color:#fff;border:none;padding:10px 16px;border-radius:8px;margin:6px;font-weight:bold}input{padding:8px;border-radius:6px;border:none;margin:8px 0}</style></head><body><div class='box'><h2>" +
+            game.icon + " " + game.name + "</h2><div id='g'></div></div><script>(" +
+            runGame.toString() + ")('" + game.id + "',document.getElementById('g'));<\/script></body></html>";
+        const blob = new Blob([doc], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = game.id + "-ny-game.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    window.nyCloseGame = function() {
+        stopTimer();
+        document.getElementById("ny-extra-screen").style.display = "none";
+        home.style.display = "grid";
+    };
+
+    games.forEach(g => {
+        const card = document.createElement("div");
+        card.className = "game-card";
+
+        const info = document.createElement("div");
+        info.className = "game-info";
+        info.innerHTML = "<div class='game-icon'>" + g.icon + "</div><div class='game-details'><h3>" + g.name + "</h3><span>" + g.tag + "</span></div>";
+
+        const btns = document.createElement("div");
+        btns.style.display = "flex";
+        btns.style.gap = "6px";
+
+        const playBtn = document.createElement("button");
+        playBtn.className = "play-btn";
+        playBtn.textContent = "PLAY";
+        playBtn.onclick = function() {
+            stopTimer();
+            if (typeof snakeInterval !== "undefined") clearInterval(snakeInterval);
+            home.style.display = "none";
+            document.querySelectorAll(".game-screen").forEach(s => s.style.display = "none");
+            document.getElementById("ny-extra-title").textContent = g.icon + " " + g.name;
+            document.getElementById("ny-extra-sub").textContent = g.tag;
+            document.getElementById("ny-extra-screen").style.display = "block";
+            runGame(g.id, document.getElementById("ny-extra-box"));
+        };
+
+        const dlBtn = document.createElement("button");
+        dlBtn.className = "play-btn";
+        dlBtn.style.background = "#0ea5e9";
+        dlBtn.textContent = "DL";
+        dlBtn.onclick = function(e) {
+            e.stopPropagation();
+            downloadGame(g);
+        };
+
+        btns.appendChild(playBtn);
+        btns.appendChild(dlBtn);
+        card.appendChild(info);
+        card.appendChild(btns);
+        home.appendChild(card);
+    });
+})();
+</script>
+
+</body>
+</html>
