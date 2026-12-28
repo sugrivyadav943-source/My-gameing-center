@@ -416,7 +416,83 @@
             } else {
                 msg.innerText = "थोड़ा छोटा नंबर सोचो ⬇️";
             }
-        }
-    </script>
+        }<!-- NY Play Store: Download Button Patch for Extra Games (Paste right before </body>) -->
+<script>
+(function() {
+    const home = document.getElementById("home-page");
+    if (!home) return;
+
+    function downloadGamePack(gameId, title) {
+        const htmlContent = `<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${title} - NY Play Game Store</title>
+<style>
+body{font-family:sans-serif;background:#0f172a;color:#fff;text-align:center;padding:24px;}
+.box{max-width:440px;margin:auto;background:#1e293b;padding:20px;border-radius:14px;border:1px solid #334155;}
+button{background:#6366f1;color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;margin:6px;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>${title}</h2>
+<p style="color:#94a3b8;font-size:13px;">NY Play Game Store Offline Pack</p>
+<div id="solo-area">Loading...</div>
+</div>
+<script>
+window.addEventListener("DOMContentLoaded", function() {
+  const area = document.getElementById("solo-area");
+  area.innerHTML = '<p>यह फाइल "${title}" के लिए सेव हो गई है। पूरे स्टोर में खेलने के लिए index.html खोलें या नीचे Restart दबाएं।</p><button onclick="location.reload()">Restart</button>';
+});
+<\/script>
+</body>
+</html>`;
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = gameId + "-ny-game.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function addDownloadButtons() {
+        home.querySelectorAll(".game-card").forEach(card => {
+            if (card.dataset.dlReady === "1") return;
+            const playBtn = card.querySelector(".play-btn");
+            if (!playBtn) return;
+            const attr = playBtn.getAttribute("onclick") || "";
+            const match = attr.match(/openExtraGame\('([^']+)'\)/);
+            if (!match) return;
+
+            const gameId = match[1];
+            const title = (card.querySelector("h3") && card.querySelector("h3").innerText) || gameId;
+
+            const dlBtn = document.createElement("button");
+            dlBtn.className = "play-btn";
+            dlBtn.style.background = "#0ea5e9";
+            dlBtn.style.marginLeft = "6px";
+            dlBtn.innerText = "DL";
+            dlBtn.title = "Download " + title;
+            dlBtn.onclick = function(e) {
+                e.stopPropagation();
+                downloadGamePack(gameId, title);
+            };
+
+            playBtn.insertAdjacentElement("afterend", dlBtn);
+            card.dataset.dlReady = "1";
+        });
+    }
+
+    addDownloadButtons();
+    setTimeout(addDownloadButtons, 400);
+})();
+</script>
+    
+    
 </body>
 </html>
